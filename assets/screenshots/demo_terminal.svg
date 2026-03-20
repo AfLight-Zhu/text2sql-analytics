@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="860" height="420" viewBox="0 0 860 420" font-family="Consolas, 'Courier New', monospace">
+  <rect width="860" height="420" fill="#1e1e2e"/>
+  <rect x="0" y="0" width="860" height="34" fill="#313244"/>
+  <circle cx="20" cy="17" r="7" fill="#f38ba8"/>
+  <circle cx="42" cy="17" r="7" fill="#f9e2af"/>
+  <circle cx="64" cy="17" r="7" fill="#a6e3a1"/>
+  <text x="86" y="22" fill="#cdd6f4" font-size="13">text2sql-analytics — basic_ask.py（示意图 Schematic）</text>
+
+  <text x="16" y="62" fill="#89b4fa" font-size="14">$ python examples/basic_ask.py</text>
+  <text x="16" y="92" fill="#cdd6f4" font-size="13">问：查询实付销售额</text>
+  <text x="16" y="116" fill="#a6e3a1" font-size="13">生成 SQL：SELECT SUM(paid_amount) AS metric_value FROM dwd_orders o</text>
+  <text x="16" y="140" fill="#cdd6f4" font-size="13">选中字段：dwd_orders.paid_amount, dws_sales_daily.paid_gmv</text>
+  <text x="16" y="164" fill="#f9e2af" font-size="13">指标口径：{'销售额': '实付口径'}</text>
+  <text x="16" y="188" fill="#cdd6f4" font-size="13">结果（1 行）：[(457.0,)]</text>
+  <text x="16" y="212" fill="#cba6f7" font-size="13">解释：查询完成：结果为 457.0。（示例数据，仅供参考）</text>
+
+  <line x1="16" y1="230" x2="844" y2="230" stroke="#45475a"/>
+  <text x="16" y="258" fill="#cdd6f4" font-size="13">问：统计已支付订单数</text>
+  <text x="16" y="282" fill="#a6e3a1" font-size="13">生成 SQL：SELECT COUNT(*) ... WHERE o.status = 2</text>
+  <text x="16" y="306" fill="#cdd6f4" font-size="13">结果（1 行）：[(3,)]   # 枚举"已支付"→status=2</text>
+
+  <line x1="16" y1="324" x2="844" y2="324" stroke="#45475a"/>
+  <text x="16" y="352" fill="#cdd6f4" font-size="13">问：各商品的订单数</text>
+  <text x="16" y="376" fill="#a6e3a1" font-size="13">生成 SQL：SELECT p.product_name, COUNT(*) ... GROUP BY p.product_name</text>
+  <text x="16" y="400" fill="#cdd6f4" font-size="13">结果（3 行）：[('咖啡豆',1),('无线耳机',2),('棉质T恤',2)]</text>
+</svg>
