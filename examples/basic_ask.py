@@ -1,4 +1,7 @@
-"""示例1：端到端问数演示（离线，使用 MockLLM + SQLite 内存库）。
+"""示例1：端到端问数演示（SQLite 内存库）。
+
+默认走离线 MockLLM；设置 T2SQL_LLM_PROVIDER=openai 及 T2SQL_LLM_BASE_URL /
+T2SQL_LLM_MODEL / T2SQL_LLM_API_KEY 后自动切换为真实 OpenAI 兼容模型（如 DeepSeek）。
 
 运行： python examples/basic_ask.py
 """
@@ -8,7 +11,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
 
-from text2sql.demo import build_demo_service
+from text2sql.demo import build_service_from_settings
 from text2sql.models import QueryRequest
 
 QUESTIONS = [
@@ -19,7 +22,7 @@ QUESTIONS = [
 
 
 def main() -> None:
-    service = build_demo_service()
+    service = build_service_from_settings()
     for question in QUESTIONS:
         result = service.ask(QueryRequest(question=question))
         print("=" * 60)

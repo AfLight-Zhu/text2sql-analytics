@@ -6,6 +6,8 @@
 
 from __future__ import annotations
 
+from text2sql.llm import build_llm
+from text2sql.llm.base import LLM
 from text2sql.llm.mock import MockLLM
 from text2sql.models import ColumnSchema, MetricDefinition, MetricVariant
 from text2sql.schema.linker import SchemaLinker
@@ -125,8 +127,12 @@ def build_demo_executor(max_rows: int = 200) -> SQLExecutor:
     return SQLExecutor.from_memory(SEED_SQL, max_rows=max_rows)
 
 
-def build_demo_service(max_rows: int = 200, top_k: int = 12) -> Text2SQLService:
-    """一键装配完整问数服务（离线，使用 MockLLM）。"""
+def build_demo_service(
+    max_rows: int = 200,
+    top_k: int = 12,
+    llm: LLM | None = None,
+) -> Text2SQLService:
+    """一键装配完整问数服务（默认 MockLLM 离线；可注入真实 LLM）。"""
     semantic = build_demo_semantic_layer()
     linker = SchemaLinker(DEMO_COLUMNS, semantic=semantic, top_k=top_k)
     validator = SQLValidator(
@@ -136,7 +142,30 @@ def build_demo_service(max_rows: int = 200, top_k: int = 12) -> Text2SQLService:
     return Text2SQLService(
         semantic=semantic,
         linker=linker,
-        llm=MockLLM(),
+        llm=llm or MockLLM(),
         validator=validator,
         executor=build_demo_executor(max_rows=max_rows),
+    )
+
+
+def build_service_from_settings(
+    settings: object | None = None,
+    max_rows: int | None = None,
+    top_k: int | None = None,
+) -> Text2SQLService:
+    """按环境变量或 .env 构造服务：默认 mock；T2SQL_LLM_PROVIDER=openai 时调用真实模型。
+
+    需要设置的变量：T2SQL_LLM_PROVIDER=openai、T2SQL_LLM_BASE_URL（如
+    https://api.deepseek.com）、T2SQL_LLM_MODEL（如 deepseek-chat）、
+    T2SQL_LLM_API_KEY。密钥勿写入仓库。
+    """
+    from text2sql.config import Settings, get_settings
+
+    if settings is None:
+        settings = get_settings()
+    assert isinstance(settings, Settings)
+    return build_demo_service(
+        max_rows=max_rows if max_rows is not None else settings.max_result_rows,
+        top_k=top_k if top_k is not None else 12,
+        llm=build_llm(settings),
     )

@@ -2,6 +2,14 @@
 
 本项目遵循语义化版本（SemVer）。
 
+## 0.2.0 (2026-12-17)
+
+- feat: 新增 `OpenAICompatLLM`（OpenAI 兼容 `/chat/completions`，可接 DeepSeek / OpenAI），与 `MockLLM` 实现同一 `LLM` 协议
+- feat: `build_llm(settings)` 工厂与 `build_service_from_settings()` 按环境变量切换 mock / 真实模型
+- feat: `examples/basic_ask.py` 默认走 mock，设置 `T2SQL_LLM_PROVIDER=openai` 后自动使用真实模型生成 SQL 与解释
+- test: 新增 8 个离线测试（mock HTTP）覆盖 prompt 注入、代码围栏剥离、错误映射与工厂选择，共 39 passed
+- docs: `.env.example` 与 README 补充 DeepSeek 接入示例（仅占位，不含密钥）
+
 ## 0.1.0 (2026-03)
 
 - feat: 完成 Text-to-SQL 全链路（Schema Linking → 语义层注入 → SQL 生成 → 安全校验 → 执行 → 解释）

@@ -40,8 +40,13 @@ python examples/basic_ask.py
 # 4. 运行语义层消歧 + 安全校验演示
 python examples/semantic_disambiguation.py
 
-# 5. 运行测试（预期 31 passed）
+# 5. 运行测试（预期 39 passed）
 python -m pytest -q
+
+# 6. 可选：切换真实 LLM 生成 SQL（DeepSeek，OpenAI 兼容网关）
+export T2SQL_LLM_PROVIDER=openai T2SQL_LLM_BASE_URL=https://api.deepseek.com \
+  T2SQL_LLM_MODEL=deepseek-chat T2SQL_LLM_API_KEY=sk-你的密钥
+python examples/basic_ask.py          # DeepSeek 生成 SQL -> 安全校验 -> SQLite 执行 -> 解释
 ```
 
 详细步骤见 [docs/QUICKSTART.md](docs/QUICKSTART.md)。
@@ -91,7 +96,7 @@ flowchart TD
 
 ```bash
 python -m pytest -q
-# 实测结果：31 passed in 0.07s
+# 实测结果：39 passed in 0.08s（含 OpenAI 兼容 LLM 的 mock 测试）
 ```
 
 覆盖场景：
